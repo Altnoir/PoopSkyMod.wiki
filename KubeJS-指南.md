@@ -188,7 +188,7 @@ event.recipes.poopsky.pop_explosion(
 
 ```javascript
 event.recipes.poopsky.anal_pressing(
-    'minecraft:poop',
+    'poopsky:poop',
     'minecraft:stone',
     'minecraft:cobblestone',
     1
@@ -250,7 +250,7 @@ ServerEvents.recipes(event => {
     )
 
     event.recipes.poopsky.anal_pressing(
-        'minecraft:poop',
+        'poopsky:poop',
         'minecraft:stone',
         'minecraft:cobblestone',
         1
