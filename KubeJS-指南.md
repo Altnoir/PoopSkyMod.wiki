@@ -1,6 +1,6 @@
 ## 概述
 
-PoopSky Mod 提供了与 KubeJS 的深度集成功能，允许玩家通过 JavaScript 脚本自定义苍蝇品种和配方。
+PoopSky 提供了与 KubeJS 的深度集成功能，允许玩家通过 JavaScript 脚本自定义苍蝇品种和配方。
 
 本指南将介绍：
 
