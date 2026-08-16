@@ -145,7 +145,7 @@ event.recipes.poopsky.sieve(
 苍蝇桶配方：
 
 ```javascript
-event.recipes.poopsky.flyBarrel(
+event.recipes.poopsky.fly_barrel(
     'red',
     Item.of('minecraft:redstone', 2)
 )
@@ -158,7 +158,7 @@ event.recipes.poopsky.flyBarrel(
 繁育箱配方：
 
 ```javascript
-event.recipes.poopsky.breedingChest(
+event.recipes.poopsky.breeding_chest(
     'red',
     'blue',
     'purple',
@@ -173,7 +173,7 @@ event.recipes.poopsky.breedingChest(
 PoopTNT 爆炸转化配方：
 
 ```javascript
-event.recipes.poopsky.popExplosion(
+event.recipes.poopsky.pop_explosion(
     'minecraft:cobblestone',
     'minecraft:gravel',
     1
@@ -187,7 +187,7 @@ event.recipes.poopsky.popExplosion(
 肛气冲压转化配方：
 
 ```javascript
-event.recipes.poopsky.analPressing(
+event.recipes.poopsky.anal_pressing(
     'minecraft:poop',
     'minecraft:stone',
     'minecraft:cobblestone',
@@ -231,25 +231,25 @@ ServerEvents.recipes(event => {
         100
     )
 
-    event.recipes.poopsky.flyBarrel(
+    event.recipes.poopsky.fly_barrel(
         'red',
         Item.of('minecraft:redstone', 2)
     )
 
-    event.recipes.poopsky.breedingChest(
+    event.recipes.poopsky.breeding_chest(
         'red',
         'blue',
         'purple',
         0.2
     )
 
-    event.recipes.poopsky.popExplosion(
+    event.recipes.poopsky.pop_explosion(
         'minecraft:cobblestone',
         'minecraft:gravel',
         1
     )
 
-    event.recipes.poopsky.analPressing(
+    event.recipes.poopsky.anal_pressing(
         'minecraft:poop',
         'minecraft:stone',
         'minecraft:cobblestone',
