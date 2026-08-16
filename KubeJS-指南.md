@@ -28,7 +28,7 @@ PoopSky 的 `FlyType` 不是 Minecraft Registry，而是由 `FlyTypeManager` 管
 
 ```javascript
 PoopSkyEvents.flyType(event => {
-    event.register('ruby')
+    event.register('apple')
 })
 ```
 
@@ -43,7 +43,7 @@ PoopSkyEvents.flyType(event => {
 
 | 方法名 | 参数 | 必须 | 描述 | 默认值 |
 |--------|------|------|------|--------|
-| `.texture()` | 资源路径，例如 `'minecraft:item/ruby'` | ❌ | 设置苍蝇物品模型贴图 | `poopsky:item/fly_<id>` |
+| `.texture()` | 资源路径，例如 `'minecraft:item/apple'` | ❌ | 设置苍蝇物品模型贴图 | `poopsky:item/fly_<id>` |
 | `.name()` | 字符串 | ❌ | 设置苍蝇显示名称 | 自动从 ID 生成 |
 | `.flyBarrel()` | 物品 ID，可选数量 | ❌ | 添加苍蝇桶产出配方 | 无 |
 | `.breeding()` | 两个父本品种，可选概率 | ❌ | 添加繁育箱变异配方 | `0.2` |
@@ -52,8 +52,8 @@ PoopSkyEvents.flyType(event => {
 
 ```javascript
 PoopSkyEvents.flyType(event => {
-    event.register('ruby')
-        .texture('minecraft:item/ruby')
+    event.register('apple')
+        .texture('minecraft:item/apple')
         .name('Ruby Fly')
 })
 ```
@@ -61,40 +61,40 @@ PoopSkyEvents.flyType(event => {
 如果使用默认贴图路径 `poopsky:item/fly_<id>`，可以把贴图放在：
 
 ```text
-kubejs/assets/poopsky/textures/item/fly_ruby.png
+kubejs/assets/poopsky/textures/item/fly_apple.png
 ```
 
-### 同时添加苍蝇桶配方
+### 添加苍蝇桶配方
 
 ```javascript
 PoopSkyEvents.flyType(event => {
-    event.register('ruby')
-        .texture('minecraft:item/ruby')
+    event.register('apple')
+        .texture('minecraft:item/apple')
         .name('Ruby Fly')
-        .flyBarrel('minecraft:ruby', 2)
+        .flyBarrel('minecraft:apple', 2)
 })
 ```
 
-含义：`ruby` 苍蝇放入苍蝇桶后，产出 `2` 个红宝石。
+含义：`ruby` 苍蝇放入苍蝇桶后，产出 `2` 个苹果。
 
-### 同时添加繁育配方
+### 添加繁育配方
 
 ```javascript
 PoopSkyEvents.flyType(event => {
-    event.register('ruby')
-        .name('Ruby Fly')
-        .breeding('red', 'blue', 0.35)
+    event.register('apple')
+        .name('Apple Fly')
+        .breeding('red', 'orange', 0.35)
 })
 ```
 
-含义：`red + blue` 有 `35%` 概率变异成当前注册的 `ruby`。
+含义：`red + orange` 有 `35%` 概率变异成当前注册的 `apple`。
 
 不填写概率时，默认概率为 `20%`：
 
 ```javascript
 PoopSkyEvents.flyType(event => {
-    event.register('ruby')
-        .breeding('red', 'blue')
+    event.register('apple')
+        .breeding('red', 'orange')
 })
 ```
 
@@ -102,12 +102,12 @@ PoopSkyEvents.flyType(event => {
 
 ```javascript
 PoopSkyEvents.flyType(event => {
-    event.register('ruby')
-        .texture('minecraft:item/ruby')
-        .name('Ruby Fly')
-        .flyBarrel('minecraft:ruby', 2)
-        .breeding('red', 'blue', 0.35)
-        .breeding('white', 'red', 0.5)
+    event.register('apple')
+        .texture('minecraft:item/apple')
+        .name('Apple Fly')
+        .flyBarrel('minecraft:apple', 2)
+        .breeding('red', 'orange', 0.35)
+        .breeding('white', 'orange', 0.5)
 })
 ```
 
