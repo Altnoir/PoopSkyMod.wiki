@@ -215,11 +215,11 @@ event.recipes.poopsky.compooper(
 
 ```javascript
 PoopSkyEvents.flyType(event => {
-    event.register('ruby')
-        .texture('minecraft:item/ruby')
-        .name('Ruby Fly')
-        .flyBarrel('minecraft:ruby', 2)
-        .breeding('red', 'blue', 0.35)
+    event.register('apple')
+        .name('Apple Fly')
+        .texture('minecraft:item/apple')
+        .flyBarrel('minecraft:apple', 2)
+        .breeding('red', 'orange', 0.35)
 })
 
 ServerEvents.recipes(event => {
