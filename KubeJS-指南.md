@@ -4,7 +4,7 @@ PoopSky 提供了与 KubeJS 的深度集成功能，允许玩家通过 JavaScrip
 
 本指南将介绍：
 
-- 如何使用 KubeJS 注册自定义 `FlyType`
+- 如何使用 `PoopSkyEvents.flyType` 注册自定义 `FlyType`
 - 如何自动生成苍蝇物品模型
 - 如何使用 `event.recipes.poopsky.*()` 添加 PoopSky 自定义配方
 
@@ -12,19 +12,24 @@ PoopSky 提供了与 KubeJS 的深度集成功能，允许玩家通过 JavaScrip
 
 使用 `.js` 扩展名的 JavaScript 文件。
 
-在您的 KubeJS 实例中：
+FlyType 注册和配方都放在：
 
-- `FlyType` 注册建议放在：`kubejs/startup_scripts/`
-- 自定义配方建议放在：`kubejs/server_scripts/`
+```text
+kubejs/server_scripts/
+```
+
+这样修改脚本后可以通过 `/reload` 热重载服务端逻辑。
 
 ## 自定义 FlyType
 
 PoopSky 的 `FlyType` 不是 Minecraft Registry，而是由 `FlyTypeManager` 管理的苍蝇品种列表。
 
-因此注册方式不是 `StartupEvents.registry('item', ...)`，而是使用 PoopSky 提供的 KubeJS 绑定：
+注册方式：
 
 ```javascript
-PoopSkyFlyType.register('ruby')
+PoopSkyEvents.flyType(event => {
+    event.register('ruby')
+})
 ```
 
 注册后会自动：
@@ -46,9 +51,11 @@ PoopSkyFlyType.register('ruby')
 ### 基础自定义 FlyType
 
 ```javascript
-PoopSkyFlyType.register('ruby')
-    .texture('minecraft:item/ruby')
-    .name('Ruby Fly')
+PoopSkyEvents.flyType(event => {
+    event.register('ruby')
+        .texture('minecraft:item/ruby')
+        .name('Ruby Fly')
+})
 ```
 
 如果使用默认贴图路径 `poopsky:item/fly_<id>`，可以把贴图放在：
@@ -60,10 +67,12 @@ kubejs/assets/poopsky/textures/item/fly_ruby.png
 ### 同时添加苍蝇桶配方
 
 ```javascript
-PoopSkyFlyType.register('ruby')
-    .texture('minecraft:item/ruby')
-    .name('Ruby Fly')
-    .flyBarrel('minecraft:ruby', 2)
+PoopSkyEvents.flyType(event => {
+    event.register('ruby')
+        .texture('minecraft:item/ruby')
+        .name('Ruby Fly')
+        .flyBarrel('minecraft:ruby', 2)
+})
 ```
 
 含义：`ruby` 苍蝇放入苍蝇桶后，产出 `2` 个红宝石。
@@ -71,9 +80,11 @@ PoopSkyFlyType.register('ruby')
 ### 同时添加繁育配方
 
 ```javascript
-PoopSkyFlyType.register('ruby')
-    .name('Ruby Fly')
-    .breeding('red', 'blue', 0.35)
+PoopSkyEvents.flyType(event => {
+    event.register('ruby')
+        .name('Ruby Fly')
+        .breeding('red', 'blue', 0.35)
+})
 ```
 
 含义：`red + blue` 有 `35%` 概率变异成当前注册的 `ruby`。
@@ -81,19 +92,23 @@ PoopSkyFlyType.register('ruby')
 不填写概率时，默认概率为 `20%`：
 
 ```javascript
-PoopSkyFlyType.register('ruby')
-    .breeding('red', 'blue')
+PoopSkyEvents.flyType(event => {
+    event.register('ruby')
+        .breeding('red', 'blue')
+})
 ```
 
 ### 完整示例
 
 ```javascript
-PoopSkyFlyType.register('ruby')
-    .texture('minecraft:item/ruby')
-    .name('Ruby Fly')
-    .flyBarrel('minecraft:ruby', 2)
-    .breeding('red', 'blue', 0.35)
-    .breeding('white', 'red', 0.5)
+PoopSkyEvents.flyType(event => {
+    event.register('ruby')
+        .texture('minecraft:item/ruby')
+        .name('Ruby Fly')
+        .flyBarrel('minecraft:ruby', 2)
+        .breeding('red', 'blue', 0.35)
+        .breeding('white', 'red', 0.5)
+})
 ```
 
 ## 自定义配方
@@ -199,6 +214,14 @@ event.recipes.poopsky.compooper(
 ## 完整示例
 
 ```javascript
+PoopSkyEvents.flyType(event => {
+    event.register('ruby')
+        .texture('minecraft:item/ruby')
+        .name('Ruby Fly')
+        .flyBarrel('minecraft:ruby', 2)
+        .breeding('red', 'blue', 0.35)
+})
+
 ServerEvents.recipes(event => {
     event.recipes.poopsky.sieve(
         'minecraft:gravel',
@@ -241,10 +264,23 @@ ServerEvents.recipes(event => {
 })
 ```
 
+## 热重载
+
+FlyType 注册和配方都放在 `server_scripts`，因此修改后可以执行：
+
+```text
+/reload
+```
+
+注意：
+
+- FlyType ID、显示名、苍蝇桶配方、繁育配方会随服务端脚本重载。
+- `event.recipes.poopsky.*()` 配方也会随 KubeJS 服务端脚本重载。
+- 即使不使用 KubeJS，数据包中的 `poopsky_data/fly_types.json` 也会随 `/reload` 重新加载。
+- 客户端模型和贴图属于客户端资源，如果只看到 ID 更新但模型没变，需要执行 `F3+T` 重载客户端资源，或重启游戏。
+
 ## 注意事项
 
-- `FlyType` 注册属于启动阶段数据，修改后建议重启游戏或服务端。
-- 配方脚本属于服务端脚本，可通过 KubeJS 的 `/reload` 流程测试。
 - `toilet_shaped` 当前未提供 `event.recipes.poopsky` 兼容。
 - 自定义 FlyType 不需要额外添加装备标签；它注册后会自动进入创造模式、苍蝇桶和繁育箱逻辑。
 - 如果注册的 ID 已经存在于内置 `FlyType` 中，会直接报错，请使用新的 ID。
