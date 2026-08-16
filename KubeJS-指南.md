@@ -43,8 +43,8 @@ PoopSkyEvents.flyType(event => {
 
 | 方法名 | 参数 | 必须 | 描述 | 默认值 |
 |--------|------|------|------|--------|
-| `.texture()` | 资源路径，例如 `'minecraft:item/apple'` | ❌ | 设置苍蝇物品模型贴图 | `poopsky:item/fly_<id>` |
 | `.name()` | 字符串 | ❌ | 设置苍蝇显示名称 | 自动从 ID 生成 |
+| `.texture()` | 资源路径，例如 `'minecraft:item/apple'` | ❌ | 设置苍蝇物品模型贴图 | `poopsky:item/fly_<id>` |
 | `.flyBarrel()` | 物品 ID，可选数量 | ❌ | 添加苍蝇桶产出配方 | 无 |
 | `.breeding()` | 两个父本品种，可选概率 | ❌ | 添加繁育箱变异配方 | `0.2` |
 
@@ -53,8 +53,8 @@ PoopSkyEvents.flyType(event => {
 ```javascript
 PoopSkyEvents.flyType(event => {
     event.register('apple')
-        .texture('minecraft:item/apple')
         .name('Ruby Fly')
+        .texture('minecraft:item/apple')
 })
 ```
 
@@ -69,8 +69,8 @@ kubejs/assets/poopsky/textures/item/fly_apple.png
 ```javascript
 PoopSkyEvents.flyType(event => {
     event.register('apple')
-        .texture('minecraft:item/apple')
         .name('Ruby Fly')
+        .texture('minecraft:item/apple')
         .flyBarrel('minecraft:apple', 2)
 })
 ```
@@ -103,8 +103,8 @@ PoopSkyEvents.flyType(event => {
 ```javascript
 PoopSkyEvents.flyType(event => {
     event.register('apple')
-        .texture('minecraft:item/apple')
         .name('Apple Fly')
+        .texture('minecraft:item/apple')
         .flyBarrel('minecraft:apple', 2)
         .breeding('red', 'orange', 0.35)
         .breeding('white', 'orange', 0.5)
