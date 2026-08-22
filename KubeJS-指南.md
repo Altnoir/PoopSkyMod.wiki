@@ -7,6 +7,7 @@ PoopSky 提供了与 KubeJS 的深度集成功能，允许玩家通过 JavaScrip
 - 如何使用 `PoopSkyStartupEvents.flyType` 注册自定义 `FlyType`
 - 如何使用 `PoopSkyServerEvents.flyType` 添加自定义 `Fly` 配方
 - 如何使用 `event.recipes.poopsky.*()` 添加 PoopSky 自定义配方
+- 如何使用`Kuebejs`自带的`tags`事件来添加/移除扭蛋生物
 
 ## 文件位置
 
@@ -274,6 +275,25 @@ ServerEvents.recipes(event => {
         'minecraft:stone',
         'minecraft:cobblestone'
     )
+})
+```
+
+# 自定义添加/移除扭蛋生物
+
+扭蛋生物是通过`poopsky:gashapon_mob`生物标签来确定的，可用kjs自带的tags事件来处理添加和移除。
+```
+ServerEvents.tags('entity_type', event => {
+    // 示例：把 creeper 加入 poopsky:gashapon_mob 标签
+    event.add('poopsky:gashapon_mob', 'minecraft:creeper')
+
+    // 批量添加多个实体
+    event.add('poopsky:gashapon_mob', [
+        'minecraft:zombie',
+        'minecraft:skeleton'
+    ])
+
+    // 移除某个实体标签
+    event.remove('poopsky:gashapon_mob', 'minecraft:pig')
 })
 ```
 
