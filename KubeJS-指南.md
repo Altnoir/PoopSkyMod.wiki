@@ -278,7 +278,7 @@ ServerEvents.recipes(event => {
 })
 ```
 
-# 自定义添加/移除扭蛋生物
+# 添加/移除扭蛋生物
 
 扭蛋生物是通过`poopsky:gachapon_mob`生物标签来确定的，可用kjs自带的tags事件来处理添加和移除。
 ```
