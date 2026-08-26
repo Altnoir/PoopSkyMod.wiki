@@ -137,7 +137,7 @@ PoopSkyServerEvents.flyType(event => {
 
 PoopSky 为 KubeJS 添加了弹幕游戏Boss的自定义方法。
 
-## 示例：
+## 示例
 ```javascript
 PoopSkyServerEvents.customBoss(event => {
   event.register('spiral_guardian')
@@ -181,7 +181,7 @@ PoopSkyServerEvents.customBoss(event => {
 
 脚本仅在服务端运行。tick 回调抛出异常时，该 Boss 会停止执行脚本并写入服务端日志。
 
-## 使用原生参数的示例：
+## 使用原生参数的示例
 
 ```javascript
 PoopSkyServerEvents.customBoss(event => {
