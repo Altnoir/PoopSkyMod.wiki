@@ -1,1 +1,1 @@
-[d](https://github.com/Altnoir/PoopSkyMod/wiki/KubeJS-%E6%8C%87%E5%8D%97)
+[KubeJS指南](https://github.com/Altnoir/PoopSkyMod/wiki/KubeJS-%E6%8C%87%E5%8D%97)
