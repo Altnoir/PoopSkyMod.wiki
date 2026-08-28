@@ -8,7 +8,7 @@ PoopSky 提供了与 KubeJS 的深度集成功能，允许玩家通过 JavaScrip
 - 如何使用 `PoopSkyServerEvents.flyType` 添加自定义 `Fly` 配方
 - 如何使用 `PoopSkyServerEvents.customBoss` 添加自定义弹幕游戏Boss
 - 如何使用 `event.recipes.poopsky.*()` 添加 PoopSky 自定义配方
-- 如何使用`Kuebejs`自带的`tags`事件来添加/移除扭蛋生物
+- 如何使用`Kubejs`自带的`tags`事件来添加/移除扭蛋生物
 
 ## 文件位置
 
